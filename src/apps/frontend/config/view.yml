@@ -9,9 +9,9 @@ default:
     language:     en
     robots:       index, follow
 
-  stylesheets:    []
+  stylesheets:    ["player.css"]
 
-  javascripts:    ["swfobject.js", "jquery-latest.js", "jquery.history.js", "jquery.heartbeat.js"]
+  javascripts:    ["jquery-latest.js", "jquery.history.js", "jquery.heartbeat.js", "mazemod-player.js"]
 
   has_layout:     on
   layout:         layout

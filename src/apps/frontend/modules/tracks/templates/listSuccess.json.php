@@ -1,8 +1,8 @@
 <?php
 /**
- * Displays playlist as text.
+ * Displays playlist as JSON.
  *
- * @actionparam   Playlist    $playlist
+ * @actionparam   array    $playlist
  */
 ?>
 <?php include_partial('tracks/list', array('playlist' => $playlist));

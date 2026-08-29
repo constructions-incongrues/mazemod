@@ -20,7 +20,7 @@
 
   <!-- Playlist actions -->
   <p>
-    <?php echo link_to('Play', '@playlist_tracks?sf_format=xspf&playlist_id='.$playlist->getId(), array('class' => 'player-playlist')) ?>
+    <?php echo link_to('Play', '@playlist_tracks?sf_format=json&playlist_id='.$playlist->getId(), array('class' => 'player-playlist')) ?>
     -
     <?php echo link_to('Download', '@playlist_tracks?sf_format=zip&playlist_id='.$playlist->getId()) ?>
     -

@@ -1,0 +1,129 @@
+/* Mazemod player — HTML/CSS/JS rebuild of MzMd_Fier.swf.
+   Reference: web/images/ico/mm_player.png, web/images/ico/mm_player_loadbar.gif */
+
+.mazemod-player {
+  box-sizing: border-box;
+  width: 436px;
+  height: 240px;
+  background: #000;
+  color: #fff;
+  display: flex;
+  font-family: 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+  user-select: none;
+}
+
+.mazemod-player * {
+  box-sizing: border-box;
+}
+
+.mazemod-player audio {
+  display: none;
+}
+
+.mp-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid #fff;
+}
+
+.mp-controls {
+  display: flex;
+  border-bottom: 2px solid #fff;
+}
+
+.mp-btn {
+  flex: 1;
+  aspect-ratio: 1;
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+  margin: -1px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mp-btn:hover,
+.mp-btn:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.mp-onair {
+  padding: 6px 10px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #fff;
+  color: #fff;
+}
+
+.mp-bar {
+  position: relative;
+  height: 28px;
+  overflow: hidden;
+  background: #000;
+  border-bottom: 2px solid #fff;
+}
+
+.mp-bar:last-child {
+  flex: 1;
+  border-bottom: none;
+}
+
+.mp-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  background: #fc5654;
+}
+
+.mp-title-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mp-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  padding: 6px 4px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.mp-styles {
+  width: 130px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-style {
+  flex: 1;
+  background: #000;
+  color: #fff;
+  border: 2px solid #fff;
+  margin: -1px;
+  font-family: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.mp-style:hover,
+.mp-style:focus-visible {
+  background: #fff;
+  color: #000;
+}

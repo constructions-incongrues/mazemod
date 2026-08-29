@@ -1,8 +1,8 @@
 <?php
 /**
- * Displays playlist as XSPF.
+ * Displays playlist as JSON.
  *
- * @actionparam   Playlist    $playlist
+ * @actionparam   array    $playlist
  */
 ?>
-<?php include_partial('tracks/list.xspf', array('playlist' => $playlist));
+<?php include_partial('tracks/list.json', array('playlist' => $playlist));
