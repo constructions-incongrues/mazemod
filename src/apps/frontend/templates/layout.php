@@ -39,8 +39,7 @@
 
   <div id="player">
 
-  <?php include_partial('global/player', array('base_url' => sfConfig::get('app_player_base_url'),
-                                               'debug'    => sfConfig::get('app_player_debug', 'false'))) ?>
+  <?php include_partial('global/player') ?>
 
   </div> <!-- #player -->
 
@@ -76,9 +75,6 @@
 <script type="text/javascript">
 
 $(document).ready(function() {
-  // Register player
-//  swfobject.registerObject("mazemod_player", "9.0.0");
-
   $.jheartbeat.set({
     url: '<?php echo $sf_request->getScriptName() ?>/artwork/random.html',
     delay: 3600000,
@@ -121,20 +117,12 @@ pageload = function(hash) {
   if (hash)
   {
     $('#contents').load(hash, function() {
-      // Setup flash enabled links
+      // Playlist links load into the player instead of navigating
       $('a.player-playlist').click(function() {
-        document.getElementById('mazemod_player').parleAvecFlash($(this).attr('href'));
+        window.dispatchEvent(new CustomEvent('mazemod:load-playlist', {detail: {url: $(this).attr('href')}}));
         return false;
       });
     });
-  }
-};
-
-getPlayer = function(gid) {
-  if(navigator.appName.indexOf("Microsoft") != -1) {
-    return window[gid];
-  } else {
-    return document[gid];
   }
 };
 

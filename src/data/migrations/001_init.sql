@@ -24,7 +24,7 @@ CREATE TABLE `track`
 	`id` INTEGER  NOT NULL AUTO_INCREMENT,
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `track_U_1` (`original_file_md5`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- playlist
@@ -42,7 +42,7 @@ CREATE TABLE `playlist`
 	`updated_at` DATETIME,
 	`id` INTEGER  NOT NULL AUTO_INCREMENT,
 	PRIMARY KEY (`id`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- playlist_has_track
@@ -68,7 +68,7 @@ CREATE TABLE `playlist_has_track`
 	CONSTRAINT `playlist_has_track_FK_2`
 		FOREIGN KEY (`track_id`)
 		REFERENCES `track` (`id`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- post
@@ -86,7 +86,7 @@ CREATE TABLE `post`
 	`updated_at` DATETIME,
 	`id` INTEGER  NOT NULL AUTO_INCREMENT,
 	PRIMARY KEY (`id`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- job
@@ -104,7 +104,7 @@ CREATE TABLE `job`
 	`updated_at` DATETIME,
 	`id` INTEGER  NOT NULL AUTO_INCREMENT,
 	PRIMARY KEY (`id`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- sf_job
@@ -137,7 +137,7 @@ CREATE TABLE `sf_job`
 		FOREIGN KEY (`sf_job_queue_id`)
 		REFERENCES `sf_job_queue` (`id`)
 		ON DELETE CASCADE
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- sf_job_log
@@ -160,7 +160,7 @@ CREATE TABLE `sf_job_log`
 		FOREIGN KEY (`sf_job_id`)
 		REFERENCES `sf_job` (`id`)
 		ON DELETE CASCADE
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- sf_job_queue
@@ -181,7 +181,7 @@ CREATE TABLE `sf_job_queue`
 	`created_at` DATETIME,
 	PRIMARY KEY (`id`),
 	UNIQUE KEY `name` (`name`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 # This restores the fkey checks, after having unset them earlier
 SET FOREIGN_KEY_CHECKS = 1;
@@ -210,7 +210,7 @@ CREATE TABLE `sf_tag`
 	KEY `triple1`(`triple_namespace`),
 	KEY `triple2`(`triple_key`),
 	KEY `triple3`(`triple_value`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- sf_tagging
@@ -232,7 +232,7 @@ CREATE TABLE `sf_tagging`
 		FOREIGN KEY (`tag_id`)
 		REFERENCES `sf_tag` (`id`)
 		ON DELETE CASCADE
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 # This restores the fkey checks, after having unset them earlier
 SET FOREIGN_KEY_CHECKS = 1;

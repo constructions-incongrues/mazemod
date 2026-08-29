@@ -41,7 +41,7 @@ tracks_list_random:
 
 tracks_list_tagged:
   url:   /tracks/:tags
-  param: { module: tracks, action: list, sf_format: xspf }
+  param: { module: tracks, action: list, sf_format: json }
 
 tracks_tags:
   url:   /tracks/tags.xml

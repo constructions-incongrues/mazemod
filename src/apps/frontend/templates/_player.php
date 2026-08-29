@@ -1,14 +1,35 @@
-<?php $movie_url = sprintf('%s/swf/MzMd_Fier.swf?ub=%s&db=%s&rev=%d', $sf_request->getRelativeUrlRoot(), urlencode($base_url), $debug, 244); ?>
+<div class="mazemod-player" id="mazemod-player" data-style-base-url="<?php echo $sf_request->getRelativeUrlRoot() ?>/tracks/">
 
-<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000"
-	codebase="http://fpdownload.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=8,0,0,0"
-	width="436" height="240">
-	<param name="allowScriptAccess" value="sameDomain" />
-	<param name="movie" value="<?php echo $movie_url ?>" />
-	<param name="quality" value="high" />
-	<param name="bgcolor" value="#000000" />
-	<param name="id" value="mazemod_player">
-	<embed src="<?php echo $movie_url ?>" width="436" height="240"
-		quality="high" bgcolor="#000000" allowScriptAccess="sameDomain"
-		type="application/x-shockwave-flash"
-		pluginspage="http://www.macromedia.com/go/getflashplayer" id="mazemod_player" /></object>
+  <audio data-role="audio" preload="auto"></audio>
+
+  <div class="mp-main">
+
+    <div class="mp-controls">
+      <button type="button" class="mp-btn" data-action="prev" aria-label="Previous">&#9664;</button>
+      <button type="button" class="mp-btn" data-action="play" aria-label="Play">&#9654;</button>
+      <button type="button" class="mp-btn" data-action="stop" aria-label="Stop">&#9632;</button>
+      <button type="button" class="mp-btn" data-action="next" aria-label="Next">&#9654;&#9654;</button>
+    </div>
+
+    <div class="mp-onair">on air</div>
+
+    <div class="mp-bar mp-bar-load">
+      <div class="mp-bar-fill" data-role="loadbar"></div>
+    </div>
+
+    <div class="mp-bar mp-bar-progress">
+      <div class="mp-bar-fill" data-role="progressbar"></div>
+      <div class="mp-title-clip">
+        <div class="mp-title" data-role="title">PRESS PLAY ON TAPE</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mp-styles">
+    <?php foreach (array('random', 'acid', 'bass', 'chip') as $style): ?>
+      <button type="button" class="mp-style" data-style="<?php echo $style ?>"><?php echo $style ?></button>
+    <?php endforeach; ?>
+  </div>
+
+</div>
