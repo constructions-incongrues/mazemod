@@ -23,7 +23,7 @@ CREATE TABLE `link`
 	CONSTRAINT `link_FK_1`
 		FOREIGN KEY (`link_category_id`)
 		REFERENCES `link_category` (`id`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 #-----------------------------------------------------------------------------
 #-- link_category
@@ -39,7 +39,7 @@ CREATE TABLE `link_category`
 	`updated_at` DATETIME,
 	`id` INTEGER  NOT NULL AUTO_INCREMENT,
 	PRIMARY KEY (`id`)
-)Type=InnoDB;
+)ENGINE=InnoDB;
 
 # This restores the fkey checks, after having unset them earlier
 SET FOREIGN_KEY_CHECKS = 1;
